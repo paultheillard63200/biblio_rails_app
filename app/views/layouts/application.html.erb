@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "BiblioCloud - Gestion de Bibliothèque" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <!-- Tailwind CSS via CDN for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+      @layer base {
+        body {
+          font-family: 'Inter', sans-serif;
+          @apply bg-slate-50 text-slate-900;
+        }
+      }
+      @layer components {
+        .btn-primary {
+          @apply px-4 py-2 bg-indigo-600 text-white rounded-lg font-medium transition-all hover:bg-indigo-700 hover:shadow-lg active:scale-95;
+        }
+        .btn-secondary {
+          @apply px-4 py-2 bg-white text-slate-700 border border-slate-200 rounded-lg font-medium transition-all hover:bg-slate-50 hover:shadow-md active:scale-95;
+        }
+        .card {
+          @apply bg-white rounded-xl shadow-sm border border-slate-100 p-6;
+        }
+        .input-field {
+          @apply block w-full rounded-lg border-slate-200 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2.5 border;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen flex flex-col">
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+          <div class="flex items-center">
+            <%= link_to root_path, class: "flex items-center space-x-2" do %>
+              <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+              </div>
+              <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">TP Ruby on Rails</span>
+            <% end %>
+            <div class="hidden sm:ml-8 sm:flex sm:space-x-4">
+              <%= link_to "Livres", books_path, class: "px-3 py-2 rounded-md text-sm font-medium #{current_page?(books_path) ? 'text-indigo-600 bg-indigo-50' : 'text-slate-600 hover:text-indigo-600 hover:bg-slate-50'}" %>
+              <%= link_to "Personnes", people_path, class: "px-3 py-2 rounded-md text-sm font-medium #{current_page?(people_path) ? 'text-indigo-600 bg-indigo-50' : 'text-slate-600 hover:text-indigo-600 hover:bg-slate-50'}" %>
+            </div>
+          </div>
+          <div class="flex items-center space-x-4">
+            <%= link_to "Nouveau Livre", new_book_path, class: "btn-secondary text-sm" %>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+      <% if notice.present? %>
+        <div class="mb-6 p-4 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center space-x-3 text-emerald-800 animate-in fade-in slide-in-from-top-4 duration-300">
+          <svg class="w-5 h-5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+          </svg>
+          <span class="font-medium"><%= notice %></span>
+        </div>
+      <% end %>
+
+      <% if alert.present? %>
+        <div class="mb-6 p-4 rounded-lg bg-rose-50 border border-rose-100 flex items-center space-x-3 text-rose-800 animate-in fade-in slide-in-from-top-4 duration-300">
+          <svg class="w-5 h-5 text-rose-500" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+          </svg>
+          <span class="font-medium"><%= alert %></span>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-8 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-slate-500 text-sm font-medium">
+        © 2026 Paul Theillard - TP Ruby on Rails
+      </div>
+    </footer>
+  </body>
+</html>

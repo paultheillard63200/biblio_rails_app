@@ -1,0 +1,10 @@
+<div class="max-w-xl mx-auto py-12">
+  <div class="text-center mb-10">
+    <h1 class="text-3xl font-bold text-slate-900 mb-2">Modifier le profil</h1>
+    <p class="text-slate-500 italic"><%= @person.prenom %> <%= @person.nom %></p>
+  </div>
+
+  <div class="card shadow-xl shadow-slate-100">
+    <%= render "form", person: @person %>
+  </div>
+</div>

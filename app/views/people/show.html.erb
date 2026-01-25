@@ -1,0 +1,88 @@
+<div class="max-w-3xl mx-auto">
+  <div class="flex items-center space-x-4 mb-8">
+    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-white font-bold text-2xl shadow-lg shadow-indigo-100">
+      <%= @person.prenom[0].upcase %><%= @person.nom[0].upcase %>
+    </div>
+    <div>
+      <h1 class="text-3xl font-bold text-slate-900"><%= @person.prenom %> <%= @person.nom %></h1>
+      <p class="text-slate-500 font-medium flex items-center space-x-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+        <span><%= @person.email.presence || "Pas d'adresse email enregistrée" %></span>
+      </p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+    <div class="md:col-span-2">
+      <div class="card">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-xl font-bold text-slate-900">Livres actuellement empruntés</h2>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-sm font-bold border border-indigo-100">
+            <%= @person.books.count %> livres
+          </span>
+        </div>
+
+        <% if @person.books.any? %>
+          <div class="space-y-4">
+            <% @person.books.each do |book| %>
+              <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl hover:bg-slate-100 transition-colors">
+                <div class="flex items-center space-x-4">
+                  <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-slate-400 border border-slate-200 shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-slate-900"><%= book.titre %></h3>
+                    <p class="text-sm text-slate-500 italic"><%= book.auteur %></p>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <%= button_to return_book_book_path(book), method: :patch, class: "text-amber-600 hover:text-amber-700 font-bold text-sm", data: { turbo_confirm: "Rendre ce livre ?" } do %>
+                    Rendre
+                  <% end %>
+                  <%= link_to "Voir", book_path(book), class: "text-indigo-600 hover:text-indigo-700 font-bold text-sm" %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="mt-8">
+            <%= button_to return_all_books_person_path(@person), method: :patch, class: "w-full py-3 bg-white border-2 border-slate-200 text-slate-700 font-bold rounded-xl hover:bg-slate-50 hover:border-slate-300 transition-all flex items-center justify-center space-x-2" do %>
+              <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 11l3-3m0 0l3 3m-3-3v8m0-13a9 9 0 110 18 9 9 0 010-18z"></path></svg>
+              <span>Tout rendre</span>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="text-center py-12 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+            <p class="text-slate-400 italic font-medium text-lg">Aucun emprunt en cours.</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div>
+      <div class="card border-indigo-100 bg-indigo-50/30">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Nouvel emprunt</h2>
+        
+        <% if @available_books.any? %>
+          <%= form_with url: borrow_book_person_path(@person), method: :post, class: "space-y-4" do |form| %>
+            <div>
+              <%= form.select :book_id, @available_books.map { |b| ["#{b.titre} - #{b.auteur}", b.id] }, { prompt: "Choisir un livre..." }, class: "input-field border-indigo-200 focus:ring-indigo-500 focus:border-indigo-500" %>
+            </div>
+            <%= form.submit "Enregistrer l'emprunt", class: "btn-primary w-full shadow-indigo-100" %>
+          <% end %>
+        <% else %>
+          <p class="text-sm text-slate-500 italic text-center py-4">Tous les livres sont actuellement prêtés.</p>
+        <% end %>
+      </div>
+
+      <div class="mt-8 flex flex-col space-y-4">
+        <%= link_to edit_person_path(@person), class: "btn-secondary text-center" do %>
+          Modifier le profil
+        <% end %>
+        <%= link_to people_path, class: "text-center text-sm font-medium text-slate-500 hover:text-indigo-600 transition-colors" do %>
+          Retour à la liste
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

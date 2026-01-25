@@ -1,0 +1,70 @@
+<div class="max-w-2xl mx-auto">
+  <div class="mb-8">
+    <%= link_to books_path, class: "text-slate-500 hover:text-indigo-600 transition-colors flex items-center space-x-1 text-sm font-medium" do %>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+      <span>Retour au catalogue</span>
+    <% end %>
+  </div>
+
+  <div class="card overflow-hidden">
+    <div class="flex items-start justify-between mb-8">
+      <div class="flex items-center space-x-6">
+        <div class="w-24 h-32 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-xl shadow-indigo-100 shrink-0">
+          <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold text-slate-900 mb-2 leading-tight"><%= @book.titre %></h1>
+          <p class="text-xl text-slate-500 italic font-medium">par <%= @book.auteur %></p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col space-y-2">
+        <%= link_to "Modifier", edit_book_path(@book), class: "btn-secondary text-sm" %>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-slate-100 mt-8 pt-8">
+      <div>
+        <h2 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Statut actuel</h2>
+        <% if @book.person %>
+          <div class="flex items-center space-x-3 p-4 bg-amber-50 rounded-2xl border border-amber-100 text-amber-800">
+            <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center">
+              <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+            </div>
+            <div class="flex-1">
+              <p class="text-xs font-bold uppercase tracking-wide">Emprunté par</p>
+              <%= link_to "#{@book.person.prenom} #{@book.person.nom}", person_path(@book.person), class: "text-lg font-bold hover:underline" %>
+            </div>
+            <%= button_to return_book_book_path(@book), method: :patch, class: "px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm rounded-xl transition-colors", data: { turbo_confirm: "Rendre ce livre ?" } do %>
+              Rendre
+            <% end %>
+          </div>
+        <% else %>
+          <div class="flex items-center space-x-3 p-4 bg-emerald-50 rounded-2xl border border-emerald-100 text-emerald-800">
+            <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center">
+              <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wide">État</p>
+              <p class="text-lg font-bold">Disponible</p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      
+      <div>
+        <h2 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Informations techniques</h2>
+        <div class="space-y-3">
+          <div class="flex justify-between items-center text-sm">
+            <span class="text-slate-500">ID du livre</span>
+            <span class="font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-700">#<%= @book.id.to_s.rjust(5, '0') %></span>
+          </div>
+          <div class="flex justify-between items-center text-sm">
+            <span class="text-slate-500">Ajouté le</span>
+            <span class="text-slate-700 font-medium"><%= l @book.created_at, format: :long %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

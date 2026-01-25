@@ -1,0 +1,44 @@
+<%= form_with model: book, class: "space-y-6" do |form| %>
+  <% if book.errors.any? %>
+    <div class="p-4 rounded-xl bg-rose-50 border border-rose-100 text-rose-800">
+      <div class="flex items-center space-x-2 mb-2">
+        <svg class="w-5 h-5 text-rose-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
+        <h2 class="font-bold"><%= pluralize(book.errors.count, "erreur") %> empêchent l'enregistrement :</h2>
+      </div>
+      <ul class="list-disc list-inside text-sm space-y-1 ml-7">
+        <% book.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :titre, "Titre du livre", class: "block text-sm font-semibold text-slate-700 mb-1" %>
+    <%= form.text_field :titre, class: "input-field", placeholder: "ex: Le Petit Prince" %>
+  </div>
+
+  <div>
+    <%= form.label :auteur, "Auteur", class: "block text-sm font-semibold text-slate-700 mb-1" %>
+    <%= form.text_field :auteur, class: "input-field", placeholder: "ex: Antoine de Saint-Exupéry" %>
+  </div>
+
+  <div>
+    <%= form.label :person_id, "Assigner à un emprunteur", class: "block text-sm font-semibold text-slate-700 mb-1" %>
+    <div class="relative">
+      <%= form.select :person_id,
+                      @people.map { |p| ["#{p.prenom} #{p.nom}", p.id] },
+                      { include_blank: "Disponible / Aucun emprunteur" },
+                      class: "input-field appearance-none" %>
+      <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+      </div>
+    </div>
+    <p class="mt-2 text-xs text-slate-400 font-medium italic">Laissez vide si le livre est actuellement en rayon.</p>
+  </div>
+
+  <div class="pt-6 flex items-center justify-end space-x-4 border-t border-slate-100">
+    <%= link_to "Annuler", books_path, class: "text-sm font-semibold text-slate-500 hover:text-slate-700" %>
+    <%= form.submit book.new_record? ? "Ajouter au catalogue" : "Enregistrer les modifications", class: "btn-primary shadow-indigo-200 shadow-lg" %>
+  </div>
+<% end %>

@@ -1,0 +1,62 @@
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">
+  <h1 class="text-3xl font-bold text-slate-900">Lecteurs</h1>
+  <%= link_to "Nouveau Lecteur", new_person_path, class: "btn-primary flex items-center justify-center" %>
+</div>
+
+<div class="card mb-8">
+  <%= form_with url: people_path, method: :get, class: "flex flex-col sm:flex-row gap-4" do |form| %>
+    <div class="flex-grow">
+      <%= form.text_field :query, value: params[:query], placeholder: "Rechercher par nom ou prénom...", class: "input-field w-full" %>
+    </div>
+    <%= form.submit "Rechercher", class: "btn-secondary cursor-pointer" %>
+  <% end %>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <% @people.each do |person| %>
+    <div class="card flex flex-col hover:shadow-md transition-shadow">
+      <div class="flex items-center space-x-4 mb-6">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-white font-bold text-xl">
+          <%= person.prenom[0].upcase %><%= person.nom[0].upcase %>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-slate-900"><%= person.prenom %> <%= person.nom %></h2>
+          <p class="text-sm text-slate-500"><%= person.email.presence || "Pas d'email" %></p>
+        </div>
+      </div>
+      
+      <div class="mb-6">
+        <div class="flex justify-between items-center text-sm mb-2">
+          <span class="text-slate-500 font-medium">Livres empruntés</span>
+          <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold border border-indigo-100">
+            <%= person.books.count %>
+          </span>
+        </div>
+        <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+          <div class="bg-indigo-500 h-full transition-all" style="width: <%= [person.books.count * 10, 100].min %>%"></div>
+        </div>
+      </div>
+      
+      <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+        <div class="flex space-x-3">
+          <%= link_to "Détails", person_path(person), class: "text-sm font-semibold text-indigo-600 hover:text-indigo-700" %>
+          <%= link_to "Modifier", edit_person_path(person), class: "text-sm font-semibold text-slate-600 hover:text-slate-700" %>
+        </div>
+        <%= button_to person_path(person), method: :delete, data: { turbo_confirm: "Voulez-vous supprimer ce lecteur ?" }, class: "text-rose-500 hover:text-rose-600 bg-transparent border-0 p-0 cursor-pointer" do %>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<% if @people.empty? %>
+  <div class="text-center py-12 card border-dashed">
+    <div class="w-16 h-16 bg-slate-50 text-slate-300 rounded-full flex items-center justify-center mx-auto mb-4">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+    </div>
+    <h3 class="text-lg font-bold text-slate-900 mb-1">Aucun lecteur trouvé</h3>
+    <p class="text-slate-500 mb-6">Ajoutez les membres de votre bibliothèque pour commencer les emprunts.</p>
+    <%= link_to "Ajouter un lecteur", new_person_path, class: "btn-primary inline-flex items-center" %>
+  </div>
+<% end %>

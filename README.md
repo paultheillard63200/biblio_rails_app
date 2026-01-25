@@ -21,9 +21,7 @@ L'objectif principal est d'offrir une interface simple pour :
 
 - **Ruby** : 4.0.1
 - **Rails** : 8.1.2
-- **Base de données** : SQLite (par défaut)
-- **Authentification** : Aucun système d'authentification
-- **Front-end** : Minimal (views ERB)
+- **Base de données** : SQLite
 
 ---
 
@@ -31,7 +29,7 @@ L'objectif principal est d'offrir une interface simple pour :
 
 1. **Cloner le projet**
    ```bash
-   git clone <URL_DU_REPO>
+   git clone https://github.com/paultheillard63200/biblio_rails_app
    cd biblio_rails_app
    ```
 
@@ -44,12 +42,6 @@ L'objectif principal est d'offrir une interface simple pour :
    ```bash
    bin/rails db:create
    bin/rails db:migrate
-   ```
-
-4. **(Optionnel) Ajouter des données de test**  
-   Vérifiez le contenu du fichier `db/seeds.rb`, puis lancez :
-   ```bash
-   bin/rails db:seed
    ```
 
 ---
